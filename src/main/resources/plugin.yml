@@ -20,6 +20,9 @@ permissions:
     default: op
     children:
       townyflight.owntown: true
+  townyflight.command.tfly.toggle:
+    description: User is able to use /tfly toggle.
+    default: true
   townyflight.command.tfly.reload:
     description: User is able to reload the config.
     default: op
