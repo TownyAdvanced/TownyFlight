@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
@@ -35,7 +36,7 @@ public class TownyFlightCommand implements TabExecutor {
 	private TownyFlight plugin;
 	private CommandSender sender;
 	private static final List<String> tflyTabCompletes = Arrays.asList(
-		"reload","tempflight","town","help","?"
+		"reload","tempflight","town","toggle","help","?"
 	);
 
 	public TownyFlightCommand(TownyFlight plugin) {
@@ -101,6 +102,9 @@ public class TownyFlightCommand implements TabExecutor {
 			if (args.length > 0) {
 				if (args[0].equalsIgnoreCase("?") || args[0].equalsIgnoreCase("help")) {
 					showTflyHelp();
+				} else if (args[0].equalsIgnoreCase("toggle")) {
+					if (Permission.has(sender, "townyflight.command.tfly.toggle", false))
+						toggleEnabled((Player) sender);
 				} else if (args[0].equalsIgnoreCase("reload") && Permission.has(sender,"townyflight.command.tfly.reload", false)) {
 					// We have /tfly reload and tested for permission node.
 					reloadPlugin();
@@ -119,11 +123,31 @@ public class TownyFlightCommand implements TabExecutor {
 			}
 
 			// We have only /tfly
+			if (TownyFlightAPI.getInstance().isFlightDisabled((Player) sender)) {
+				Message.of("toggleBlockedMsg").to(sender);
+				return;
+			}
+
 			if (!TownyFlightAPI.getInstance().canFly((Player) sender, false))
 				return;
 
 			toggleFlight((Player) sender, false, false, "");
 		}
+	}
+
+	private void toggleEnabled(Player player) {
+		TownyFlightAPI api = TownyFlightAPI.getInstance();
+		boolean enable = api.isFlightDisabled(player);
+		api.setFlightDisabled(player, !enable);
+
+		if (enable) {
+			Message.of("toggleEnabledMsg").to(player);
+			return;
+		}
+
+		if (player.getAllowFlight() && player.getGameMode() != GameMode.CREATIVE && player.getGameMode() != GameMode.SPECTATOR)
+			api.removeFlight(player, true, true, "");
+		Message.of("toggleDisabledMsg").to(player);
 	}
 
 	private void parseTempFlightCommand(String[] args) {
@@ -214,6 +238,8 @@ public class TownyFlightCommand implements TabExecutor {
 	private void showTflyHelp() {
 		if (Permission.has(sender, "townyflight.command.tfly", true))
 			Message.of(Colors.WHITE + "/tfly - Toggle flight.").to(sender);
+		if (sender instanceof Player && Permission.has(sender, "townyflight.command.tfly.toggle", true))
+			Message.of(Colors.WHITE + "/tfly toggle - Fully disable or re-enable TownyFlight for yourself.").to(sender);
 		if (Permission.has(sender, "townyflight.command.tfly.reload", true))
 			Message.of(Colors.WHITE + "/tfly reload - Reload the TownyFlight config.").to(sender);
 		if (Permission.has(sender, "townyflight.command.tfly.tempflight", true)) {

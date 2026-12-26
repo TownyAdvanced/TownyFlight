@@ -19,6 +19,18 @@ public enum ConfigNodes {
 			"Flight De-Activated. ",
 			"",
 			"# Message shown when flight de-activated."),
+	LANG_TOGGLEBLOCKED(
+			"language.toggleBlockedMsg",
+			"TownyFlight is disabled for you. Use /tfly toggle to turn it back on. ",
+			""),
+	LANG_TOGGLEENABLED(
+			"language.toggleEnabledMsg",
+			"TownyFlight enabled. Use /tfly to fly. ",
+			""),
+	LANG_TOGGLEDISABLED(
+			"language.toggleDisabledMsg",
+			"TownyFlight disabled. ",
+			""),
 	LANG_NOTMAYOR(
 			"language.notMayorMsg",
 			"You are not the mayor of a town. ",

@@ -51,6 +51,9 @@ public class Settings {
 		lang.put("pluginPrefix", colour(config.getConfig().getString("pluginPrefix")));
 		lang.put("flightOnMsg", getString("flightOnMsg"));
 		lang.put("flightOffMsg", getString("flightOffMsg"));
+		lang.put("toggleBlockedMsg", getString("toggleBlockedMsg"));
+		lang.put("toggleEnabledMsg", getString("toggleEnabledMsg"));
+		lang.put("toggleDisabledMsg", getString("toggleDisabledMsg"));
 		lang.put("noTownMsg", getString("noTownMsg"));
 		lang.put("notInTownMsg", getString("notInTownMsg"));
 		lang.put("flightDeactivatedMsg", getString("flightDeactivatedMsg"));

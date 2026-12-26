@@ -206,6 +206,10 @@ public class TownyFlightAPI {
 	 * @param silent true will mean no message is shown to the {@link Player}.
 	 */
 	public void addFlight(Player player, boolean silent) {
+		if (isFlightDisabled(player)) {
+			cachePlayerFlight(player, false);
+			return;
+		}
 		if (!silent) Message.of("flightOnMsg").to(player);
 		player.setAllowFlight(true);
 		cachePlayerFlight(player, true);
@@ -272,6 +276,14 @@ public class TownyFlightAPI {
 	 */
 	public boolean getForceAllowFlight(Player player) {
 		return player.getPersistentDataContainer().getOrDefault(forceAllowFlight, PersistentDataType.BYTE, (byte) 0) == 1;
+	}
+
+	public void setFlightDisabled(Player player, boolean disabled) {
+		MetaData.setFlightDisabledMeta(player.getUniqueId(), disabled);
+	}
+
+	public boolean isFlightDisabled(Player player) {
+		return MetaData.getFlightDisabledMeta(player.getUniqueId());
 	}
 
 	private static boolean hasTempFlight(Player player) {

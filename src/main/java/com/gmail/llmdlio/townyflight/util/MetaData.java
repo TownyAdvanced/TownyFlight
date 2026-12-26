@@ -25,6 +25,24 @@ public class MetaData {
 		MetaDataUtil.setBoolean(town, freeFlight, active, true);
 	}
 
+	private static BooleanDataField flightDisabled = new BooleanDataField("townyflight_flightdisabled");
+
+	public static boolean getFlightDisabledMeta(UUID uuid) {
+		Resident resident = TownyAPI.getInstance().getResident(uuid);
+		return resident != null && MetaDataUtil.getBoolean(resident, flightDisabled);
+	}
+
+	public static void setFlightDisabledMeta(UUID uuid, boolean disabled) {
+		Resident resident = TownyAPI.getInstance().getResident(uuid);
+		if (resident == null)
+			return;
+		if (!resident.hasMeta("townyflight_flightdisabled")) {
+			MetaDataUtil.addNewBooleanMeta(resident, "townyflight_flightdisabled", disabled, true);
+			return;
+		}
+		MetaDataUtil.setBoolean(resident, flightDisabled, disabled, true);
+	}
+
 	private static LongDataField tempFlightSeconds = new LongDataField("townyflight_tempflightseconds");
 
 
